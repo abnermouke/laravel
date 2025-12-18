@@ -1,0 +1,41 @@
+{
+    "name": "abnermouke/laravel",
+    "description": "Laravel辅助开发运行工具集合（仅限Laravel使用）",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Abnermouke\\Laravel\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "abnermouke",
+            "email": "abnermouke@outlook.com",
+            "homepage": "https://www.yunnitec.com/"
+        }
+    ],
+    "require": {
+        "abnermouke/helpers": "*",
+        "intervention/image": "*",
+        "simplesoftwareio/simple-qrcode": "*",
+        "lustre/php-dfa-sensitive": "*",
+        "qiniu/php-sdk": "*",
+        "symfony/css-selector": "*",
+        "symfony/dom-crawler": "*",
+        "yansongda/pay": "*",
+        "overtrue/easy-sms": "*",
+        "fukuball/jieba-php": "^0.34.0",
+        "maatwebsite/excel": "^3.1",
+        "predis/predis": "^2.3",
+        "w7corp/easywechat": "^6.17"
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Abnermouke\\Laravel\\AbnermoukeLaravelEvents::autoload"
+        ]
+    },
+    "extra": {
+
+    }
+}
