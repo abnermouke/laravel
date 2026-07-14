@@ -26,9 +26,9 @@ class {__LOWER_CASE_NAME__}CacheHandler extends CacherModule
      */
     public function __construct()
     {
-        //引入父级构造
+        // 引入父级构造
         parent::__construct('{__DATA_CACHE_NAME__}', {__DATA_CACHE_EXPIRE_SECOND__}, '{__DATA_CACHE_DRIVER__}');
-        //初始化缓存
+        // 初始化缓存
         $this->init();
     }
 
@@ -42,9 +42,9 @@ class {__LOWER_CASE_NAME__}CacheHandler extends CacherModule
     */
     public function refresh()
     {
-        //删除缓存
+        // 删除缓存
         $this->clear();
-        //初始化缓存
+        // 初始化缓存
         return $this->init();
     }
 
@@ -58,17 +58,17 @@ class {__LOWER_CASE_NAME__}CacheHandler extends CacherModule
     */
     private function init()
     {
-        //获取缓存
+        // 获取缓存
         $cache = $this->cache;
         //判断缓存信息
         if (!$cache || empty($this->cache)) {
-            //引入Repository
+            // 引入Repository
             $repository = new {__LOWER_CASE_NAME__}Repository();
 
-            //TODO : 初始化缓存数据
+            // TODO : 初始化缓存数据
 
         }
-        //返回缓存信息
+        // 返回缓存信息
         return $cache;
     }
 

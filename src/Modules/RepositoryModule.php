@@ -16,22 +16,22 @@ use Throwable;
 class RepositoryModule
 {
 
-    //默认模型
+    // 默认模型
     protected mixed $default_model;
 
-    //当前模型
+    // 当前模型
     protected mixed $model;
 
-    //当前表链接
+    // 当前表链接
     protected mixed $connection;
 
-    //当前表名
+    // 当前表名
     protected string $table_name;
 
-    //是否开启调试
+    // 是否开启调试
     protected bool $debug = false;
 
-    //是否自动更新时间戳
+    // 是否自动更新时间戳
     protected bool $auto_timestamp = true;
 
 
@@ -42,13 +42,13 @@ class RepositoryModule
      */
     public function __construct(mixed $model, mixed $connection = null)
     {
-        //设置模型
+        // 设置模型
         $this->default_model = $model;
-        //设置表名
+        // 设置表名
         $this->table_name = $this->default_model::TABLE_NAME;
-        //设置自动更新时间戳
+        // 设置自动更新时间戳
         $this->auto_timestamp = $this->default_model::AUTO_TIMESTAMP;
-        //设置默认表链接
+        // 设置默认表链接
         $this->setConnection($connection);
     }
 
@@ -62,11 +62,11 @@ class RepositoryModule
      */
     public function setConnection(mixed $connection = null): static
     {
-        //设置表链接
+        // 设置表链接
         $this->connection = $connection;
-        //设置模型
+        // 设置模型
         $this->model = $this->default_model::on($this->connection);
-        //返回当前实例
+        // 返回当前实例
         return $this;
     }
 
@@ -79,9 +79,9 @@ class RepositoryModule
      */
     public function model(): mixed
     {
-        //重新设置模型
+        // 重新设置模型
         $this->setConnection($this->connection);
-        //返回模型对象
+        // 返回模型对象
         return $this->model;
     }
 
@@ -95,9 +95,9 @@ class RepositoryModule
      */
     public function setDebug(bool $debug = true): static
     {
-        //设置开启调试
+        // 设置开启调试
         $this->debug = $debug;
-        //返回当前实例
+        // 返回当前实例
         return $this;
     }
 
@@ -112,7 +112,7 @@ class RepositoryModule
      */
     public function sqlStatement(string $sql, mixed $connection = null): bool
     {
-        //执行自定义语句
+        // 执行自定义语句
         return DB::connection($connection)->statement($sql);
     }
 
@@ -126,7 +126,7 @@ class RepositoryModule
      */
     private function addslashesValue(mixed $value): mixed
     {
-        //判断类型
+        // 判断类型
         return (!empty($value) && is_string($value)) ? addslashes($value) : $value;
     }
 
@@ -140,7 +140,7 @@ class RepositoryModule
      */
     public function stripslashesValue(mixed $value): mixed
     {
-        //判断类型
+        // 判断类型
         return (!empty($value) && is_string($value)) ? stripslashes($value) : $value;
     }
 
@@ -154,18 +154,18 @@ class RepositoryModule
      */
     private function stripslashesResult(mixed $values): mixed
     {
-        //判断数据
+        // 判断数据
         if (!empty($values) && is_array($values)) {
-            //循环数据
+            // 循环数据
             foreach ($values as $field => $value) {
-                //初始化数据
+                // 初始化数据
                 $values[$field] = is_array($value) ? $this->stripslashesResult($value) : $this->stripslashesValue((is_null($value) ? '' : $this->checkJsonValue($value, true)));
             }
         } elseif (is_string($values)) {
-            //设置反转义
+            // 设置反转义
             $values = $this->stripslashesValue($values);
         }
-        //返回数据
+        // 返回数据
         return $values;
     }
 
@@ -178,16 +178,16 @@ class RepositoryModule
      * @param bool $assoc json_decode第三个参数
      * @return array|mixed|string
      */
-    private function checkJsonValue(mixed $value = '', bool $assoc = false): mixed
+    private function checkJsonValue(mixed $value = '', bool $assoc = true): mixed
     {
-        //反json数据
+        // 反json数据
         $data = json_decode($value, $assoc);
-        //判断是否为json字符串
+        // 判断是否为json字符串
         if (($data && is_object($data)) || (is_array($data) && !empty($data))) {
-            //返回反json数据
+            // 返回反json数据
             return $data;
         }
-        //返回愿数据
+        // 返回愿数据
         return $value;
     }
 
@@ -201,13 +201,13 @@ class RepositoryModule
      */
     private function setData(mixed $data): mixed
     {
-        //循环数据
+        // 循环数据
         foreach ($data as $field => $value)
         {
-            //初始化数据信息
-            $data[$field] = !is_array($value) ? $this->addslashesValue((is_null($value) ? '' : $value)) : json_encode($value);
+            // 初始化数据信息
+            $data[$field] = !is_array($value) ? $this->addslashesValue((is_null($value) ? '' : $value)) : json_encode($value, JSON_UNESCAPED_UNICODE);
         }
-        //返回处理数据
+        // 返回处理数据
         return $data;
     }
 
@@ -223,17 +223,17 @@ class RepositoryModule
      */
     private function setFields(mixed $query, mixed $fields = [], bool $is_raw = false): array
     {
-        //判断信息
+        // 判断信息
         if (is_array($fields)) {
-            //设置信息
+            // 设置信息
             $fields = $fields ?: ['*'];
         } else {
-            //设置查询
+            // 设置查询
             $query = $query->selectRaw($fields);
-            //设置信息
+            // 设置信息
             $fields = $is_raw ? ['*'] : [];
         }
-        //整理字段信息
+        // 整理字段信息
         return [$query, $fields];
     }
 
@@ -248,12 +248,12 @@ class RepositoryModule
      */
     private function setGroup(mixed $query, string $group = ''): mixed
     {
-        //判断group规则
+        // 判断group规则
         if (!empty($group)) {
-            //设置group
+            // 设置group
             $query = $query->groupByRaw($group);
         }
-        //返回实例对象
+        // 返回实例对象
         return $query;
     }
 
@@ -270,23 +270,23 @@ class RepositoryModule
     {
         // 判断表链接相关信息
         if (empty($joins)) {
-            //返回请求实例
+            // 返回请求实例
             return $query;
         }
-        //循环表链接信息
+        // 循环表链接信息
         foreach ($joins as $join) {
-            //整理规则
+            // 整理规则
             list($join_rule, $join_table, $join_field, $join_condition, $join_match) = $join;
-            //判断处理方式
+            // 判断处理方式
             $query = match (strtolower($join_rule)) {
                 'left' => $query->leftJoin($join_table, $join_field, $join_condition, $join_match),
                 'right' => $query->rightJoin($join_table, $join_field, $join_condition, $join_match),
                 default => $query->join($join_table, $join_field, $join_condition, $join_match),
             };
-            //释放内存
+            // 释放内存
             unset($join, $join_rule, $join_table, $join_condition, $join_field, $join_match);
         }
-        //返回请求实例
+        // 返回请求实例
         return $query;
     }
 
@@ -301,39 +301,39 @@ class RepositoryModule
      */
     private function setOrders(mixed $query, array $orders = []): mixed
     {
-        //判断排序信息
+        // 判断排序信息
         if (empty($orders)) {
-            //返回请求实例
+            // 返回请求实例
             return $query->latest();
         }
-        //循环排序方式
+        // 循环排序方式
         foreach ($orders as $field => $order) {
-            //判断信息
+            // 判断信息
             if (is_array($order)) {
-                //整理规则
+                // 整理规则
                 $rule = Arr::first($order);
                 $raw = Arr::last($order);
-                //根据规则处理
+                // 根据规则处理
                 switch ($rule) {
                     case ModelModule::RANDOM_ORDER_BY:
-                        //执行随机排序
+                        // 执行随机排序
                         $query = $query->inRandomOrder();
                         break;
                     case ModelModule::RAW_ORDER_BY:
-                        //执行自定义排序
+                        // 执行自定义排序
                         $query = $query->orderByRaw($raw);
                         break;
                     case ModelModule::FIELD_ORDER_BY:
-                        //执行字段指定排序
+                        // 执行字段指定排序
                         $query = $query->orderByRaw('FIELD(`'.$field.'`, '.$raw.')');
                         break;
                 }
             } else {
-                //执行指定排序
+                // 执行指定排序
                 $query = $query->orderBy($field, strtolower($order));
             }
         }
-        //返回请求实例
+        // 返回请求实例
         return $query;
     }
 
@@ -348,183 +348,183 @@ class RepositoryModule
      */
     private function setConditions(mixed $query, array $conditions = []): mixed
     {
-        //判断条件
+        // 判断条件
         if (empty($conditions)) {
-            //返回请求实例
+            // 返回请求实例
             return $query;
         }
-        //循环条件
+        // 循环条件
         foreach ($conditions as $field => $condition) {
-            //出实话信息
+            // 出实话信息
             $rule = '=';
             $value = $condition;
-            //判断是否为复合条件
+            // 判断是否为复合条件
             if (is_array($condition)) {
-                //设置信息
+                // 设置信息
                 list($rule, $value) = $condition;
             }
-            //转义内容
+            // 转义内容
             $value = $this->addslashesValue($value);
-            //根据规则处理
+            // 根据规则处理
             switch (strtolower($rule)) {
                 case 'raw':
-                    //初始化条件
+                    // 初始化条件
                     $query = $query->whereRaw($field, $value);
                     break;
                 case 'or':
-                    //初始化或者条件
+                    // 初始化或者条件
                     $query = $query->orWhere($field, $value);
                     break;
                 case 'or-not-between':
-                    //初始化orWhereNotBetween查询条件
+                    // 初始化orWhereNotBetween查询条件
                     $query = $query->orWhereNotBetween($field, $value);
                     break;
                 case 'or-between':
-                    //初始化orWhereBetween查询条件
+                    // 初始化orWhereBetween查询条件
                     $query = $query->orWhereBetween($field, $value);
                     break;
                 case 'or-in':
-                    //初始化orWhereIn查询条件
+                    // 初始化orWhereIn查询条件
                     $query = $query->orWhereIn($field, $value);
                     break;
                 case 'or-not-in':
-                    //初始化orWhereNotIn查询条件
+                    // 初始化orWhereNotIn查询条件
                     $query = $query->orWhereNotIn($field, $value);
                     break;
                 case 'or-null':
-                    //初始化orWhereNull查询条件
+                    // 初始化orWhereNull查询条件
                     $query = $query->orWhereNull($field);
                     break;
                 case 'or-not-null':
-                    //初始化orWhereNotNull查询条件
+                    // 初始化orWhereNotNull查询条件
                     $query = $query->orWhereNotNull($field);
                     break;
                 case 'column':
-                    //判断类型
+                    // 判断类型
                     if (is_string($value)) {
-                        //初始化whereColumn比较两个字段的值是否相等
+                        // 初始化whereColumn比较两个字段的值是否相等
                         $query = $query->whereColumn($field, $value);
                     } else {
-                        //初始化whereColumn比较两个字段的值
+                        // 初始化whereColumn比较两个字段的值
                         $query = $query->whereColumn($field, Arr::first($value), Arr::last($value));
                     }
                     break;
                 case 'or-column':
                     if (is_string($value)) {
-                        //初始化whereColumn比较两个字段的值是否相等
+                        // 初始化whereColumn比较两个字段的值是否相等
                         $query = $query->orWhereColumn($field, $value);
                     } else {
-                        //初始化whereColumn比较两个字段的值
+                        // 初始化whereColumn比较两个字段的值
                         $query = $query->orWhereColumn($field, Arr::first($value), Arr::last($value));
                     }
                     break;
                 case 'between':
-                    //初始化whereBetween查询条件
+                    // 初始化whereBetween查询条件
                     $query = $query->whereBetween($field, $value);
                     break;
                 case 'not-between':
-                    //初始化whereNotBetween查询条件
+                    // 初始化whereNotBetween查询条件
                     $query = $query->whereNotBetween($field, $value);
                     break;
                 case 'in':
-                    //初始化whereIn查询条件
+                    // 初始化whereIn查询条件
                     $query = $query->whereIn($field, $value);
                     break;
                 case 'not-in':
-                    //初始化whereNotIn查询条件
+                    // 初始化whereNotIn查询条件
                     $query = $query->whereNotIn($field, $value);
                     break;
                 case 'null':
-                    //初始化whereNull查询条件
+                    // 初始化whereNull查询条件
                     $query = $query->whereNull($field);
                     break;
                 case 'not-null':
-                    //初始化whereNotNull查询条件
+                    // 初始化whereNotNull查询条件
                     $query = $query->whereNotNull($field);
                     break;
                 case 'select-raw':
-                    //初始化selectRaw查询条件
+                    // 初始化selectRaw查询条件
                     $query = $query->selectRaw($value);
                     break;
                 case 'date':
-                    //初始化whereDate查询条件
+                    // 初始化whereDate查询条件
                     $query = $query->whereDate($field, $value);
                     break;
                 case 'month':
-                    //初始化whereMonth查询条件
+                    // 初始化whereMonth查询条件
                     $query = $query->whereMonth($field, $value);
                     break;
                 case 'day':
-                    //初始化whereDay查询条件
+                    // 初始化whereDay查询条件
                     $query = $query->whereDay($field, $value);
                     break;
                 case 'year':
-                    //初始化whereYear查询条件
+                    // 初始化whereYear查询条件
                     $query = $query->whereYear($field, $value);
                     break;
                 case 'time':
-                    //初始化whereTime查询条件
+                    // 初始化whereTime查询条件
                     $query = $query->whereTime($field, '=', $value);
                     break;
                 case 'columns':
-                    //初始化whereColumn查询条件
+                    // 初始化whereColumn查询条件
                     $query = $query->whereColumn($value);
                     break;
                 case 'like':
                 case 'not-like':
-                    //初始化查询字段信息
+                    // 初始化查询字段信息
                     $fields = explode('|', $field);
-                    //整理字段信息
+                    // 整理字段信息
                     foreach ($fields as $k => $field) {
-                        //判断是否存在表名
+                        // 判断是否存在表名
                         $field = str_contains($field, '.') ? ("`".Arr::first(explode('.', $field))."`.`".Arr::last(explode('.', $field))."`") : "`".$field."`";
-                        //设置字段信息
+                        // 设置字段信息
                         $fields[$k] = "trim(replace(".$field.", ' ', ''))";
                     }
-                    //初始化whereRaw查询条件
+                    // 初始化whereRaw查询条件
                     $query = $query->whereRaw("concat(".implode(',', $fields).") ".str_replace('-', ' ', $rule)." trim(replace('".$value."', ' ', ''))");
                     break;
                 case 'json':
-                    //初始化where(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化where(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->where($field, $value);
                     break;
                 case 'json-contains':
-                    //初始化whereJsonContains(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonContains(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonContains($field, $value);
                     break;
                 case 'json-length':
-                    //初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonLength($field, (int)($value));
                     break;
                 case 'json-length-gt':
-                    //初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonLength($field, '>', (int)($value));
                     break;
                 case 'json-length-egt':
-                    //初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonLength($field, '>=', (int)($value));
                     break;
                 case 'json-length-lt':
-                    //初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonLength($field, '<', (int)($value));
                     break;
                 case 'json-length-elt':
-                    //初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonLength($field, '<=', (int)($value));
                     break;
                 case 'json-length-eq':
-                    //初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
+                    // 初始化whereJsonLength(JSON 本特性仅支持 MySQL 5.7、PostgreSQL、SQL Server 2016 以及 SQLite 3.9.0)查询条件
                     $query = $query->whereJsonLength($field, '=', (int)($value));
                     break;
                 default:
-                    //初始化where查询条件
+                    // 初始化where查询条件
                     $query = $query->where($field, $rule, $value);
                     break;
             }
-            //释放内存
+            // 释放内存
             unset($rule, $field, $value);
         }
-        //返回实例对象
+        // 返回实例对象
         return $query;
     }
 
@@ -538,9 +538,9 @@ class RepositoryModule
      */
     private function setResult(mixed $query_result): mixed
     {
-        //初始化返回数据
+        // 初始化返回数据
         $query_result = !empty($query_result) && is_object($query_result) ? json_decode($query_result, true) : $query_result;
-        //初始化返回数据
+        // 初始化返回数据
         return $this->stripslashesResult($query_result);
     }
 
@@ -560,15 +560,15 @@ class RepositoryModule
      */
     public function lists(array $conditions, mixed$fields = [], array $joins = [], array $orders = [], string $group = '', int $page = 1, int $page_size = 20): array
     {
-        //查询总数量
+        // 查询总数量
         $total_count = $this->count();
-        //查询匹配总数量
+        // 查询匹配总数量
         $matched_count = $this->count($conditions, $joins, $group);
-        //查询列表
+        // 查询列表
         $lists = $this->limit($conditions, $fields, $joins, $orders, $group, $page, $page_size);
-        //生成总页码
+        // 生成总页码
         $total_pages = (int)ceil($matched_count/$page_size);
-        //返回数据
+        // 返回数据
         return compact('total_count', 'matched_count', 'lists', 'total_pages', 'page', 'page_size');
     }
 
@@ -588,19 +588,19 @@ class RepositoryModule
      */
     public function limit(array $conditions, mixed $fields = [], array $joins = [], array $orders = [], string $group = '', int $page = 1, int $page_size = 20): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //初始化表链接信息
+        // 初始化表链接信息
         $query = $this->setJoins($query, $joins);
-        //初始化排序信息
+        // 初始化排序信息
         $query = $this->setOrders($query, $orders);
-        //初始化group
+        // 初始化group
         $query = $this->setGroup($query, $group);
-        //初始化设置字段
+        // 初始化设置字段
         list($query, $fields) = $this->setFields($query, $fields);
-        //调试SQL
+        // 调试SQL
         $this->debug && $query->dd();
-        //获取全部信息
+        // 获取全部信息
         return $this->setResult($query->offset(($page - 1) * $page_size)->limit($page_size)->get($fields));
     }
 
@@ -616,15 +616,15 @@ class RepositoryModule
      */
     public function row(array $conditions = [], mixed $fields = [], array $orders = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //设置排序惠泽
+        // 设置排序规则
         $query = $this->setOrders($query, $orders);
-        //初始化设置字段
+        // 初始化设置字段
         list($query, $fields) = $this->setFields($query, $fields, true);
-        //调试sql
+        // 调试sql
         $this->debug && $query->dd();
-        //返回第一条相关信息
+        // 返回第一条相关信息
         return $this->setResult($query->first($fields));
     }
 
@@ -637,13 +637,15 @@ class RepositoryModule
      * @param string $field
      * @return mixed
      */
-    public function find(array $conditions, string $field): mixed
+    public function find(array $conditions, string $field, array $orders = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //获取信息
+        // 设置排序规则
+        $query = $this->setOrders($query, $orders);
+        // 获取信息
         $data = $query->first([$field]);
-        //返回查询数据
+        // 返回查询数据
         return $this->setResult(data_get($data, $field, false));
     }
 
@@ -658,11 +660,11 @@ class RepositoryModule
      */
     public function pluck(string $field, array $conditions = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //调试SQL
+        // 调试SQL
         $this->debug && $query->dd();
-        //继续查询
+        // 继续查询
         return $this->setResult($query->pluck($field));
     }
 
@@ -680,19 +682,19 @@ class RepositoryModule
      */
     public function get(array $conditions, mixed $fields = [], array $joins = [], array $orders = [], string $group = ''): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //初始化表链接信息
+        // 初始化表链接信息
         $query = $this->setJoins($query, $joins);
-        //初始化排序信息
+        // 初始化排序信息
         $query = $this->setOrders($query, $orders);
-        //初始化group
+        // 初始化group
         $query = $this->setGroup($query, $group);
-        //初始化设置字段
+        // 初始化设置字段
         list($query, $fields) = $this->setFields($query, $fields);
-        //调试SQL
+        // 调试SQL
         $this->debug && $query->dd();
-        //获取全部信息
+        // 获取全部信息
         return $this->setResult($query->get($fields));
     }
 
@@ -706,11 +708,11 @@ class RepositoryModule
      */
     public function insertGetId(array $data): mixed
     {
-        //整理信息
+        // 整理信息
         $this->auto_timestamp && $data = array_merge(['created_at' => BasicLibrary::formatDateTime(), 'updated_at' => BasicLibrary::formatDateTime()], $data);
-        //设置信息
+        // 设置信息
         $data = $this->setData($data);
-        //新增信息
+        // 新增信息
         return $this->setResult($this->model->insertGetId($data));
     }
 
@@ -725,26 +727,26 @@ class RepositoryModule
      */
     public function insertAll(array $data): mixed
     {
-        //开始事务处理
+        // 开始事务处理
         DB::beginTransaction();
-        //尝试开始操作
+        // 尝试开始操作
         try {
-            //循环数据组
+            // 循环数据组
             foreach ($data as $group) {
-                //整理信息
+                // 整理信息
                 $this->auto_timestamp && $group = array_merge(['created_at' => BasicLibrary::formatDateTime(), 'updated_at' => BasicLibrary::formatDateTime()], $group);
-                //正常插入数据
+                // 正常插入数据
                 $this->insertGetId($group);
             }
-            //提交事务
+            // 提交事务
             DB::commit();
         } catch (Exception $exception) {
-            //回滚事物
+            // 回滚事物
             DB::rollBack();
-            //返回失败
+            // 返回失败
             return $this->setResult(false);
         }
-        //返回提交的数据
+        // 返回提交的数据
         return $this->setResult($data);
     }
 
@@ -759,13 +761,13 @@ class RepositoryModule
      */
     public function update(array $conditions, array $data): mixed
     {
-        //整理信息
+        // 整理信息
         $this->auto_timestamp && $data = array_merge(['updated_at' => BasicLibrary::formatDateTime()], $data);
-        //设置信息
+        // 设置信息
         $data = $this->setData($data);
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->update($data));
     }
 
@@ -779,9 +781,9 @@ class RepositoryModule
      */
     public function delete(array $conditions): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->delete());
     }
 
@@ -797,13 +799,13 @@ class RepositoryModule
      */
     public function count(array $conditions = [], array $joins = [], string $group = ''): int
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //设置join条件
+        // 设置join条件
         $query = $this->setJoins($query, $joins);
-        //设置group条件
+        // 设置group条件
         $query = $this->setGroup($query, $group);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->count());
     }
 
@@ -818,22 +820,22 @@ class RepositoryModule
      */
     public function updateOrInsert(array $conditions, array $data): mixed
     {
-        //整理信息
+        // 整理信息
         $this->auto_timestamp && $data = array_merge(['updated_at' => BasicLibrary::formatDateTime()], $data);
-        //查询条件
+        // 查询条件
         if ($this->exists($conditions)) {
-            //设置信息
+            // 设置信息
             $data = $this->setData($data);
-            //初始化请求
+            // 初始化请求
             $query = $this->setConditions($this->model(), $conditions);
-            //继续查询
+            // 继续查询
             return $this->setResult($query->update($data));
         }
-        //整理信息
+        // 整理信息
         $this->auto_timestamp && $data = array_merge(['created_at' => BasicLibrary::formatDateTime()], $data);
-        //设置信息
+        // 设置信息
         $data = $this->setData($data);
-        //新增信息
+        // 新增信息
         return $this->setResult($this->model->insertGetId($data));
     }
 
@@ -849,9 +851,9 @@ class RepositoryModule
      */
     public function increment(string $field, array $conditions = [], int $inc = 1): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //自增数据
+        // 自增数据
         return $this->setResult($query->increment($field, $inc));
     }
 
@@ -867,9 +869,9 @@ class RepositoryModule
      */
     public function decrement(string $field, array $conditions = [], int $dec = 1): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //自增数据
+        // 自增数据
         return $this->setResult($query->decrement($field, $dec));
     }
 
@@ -884,9 +886,9 @@ class RepositoryModule
      */
     public function max(string $field, array $conditions = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->max($field));
     }
 
@@ -901,9 +903,9 @@ class RepositoryModule
      */
     public function min(string $field, array $conditions = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->min($field));
     }
 
@@ -918,9 +920,9 @@ class RepositoryModule
      */
     public function avg(string $field, array $conditions = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->avg($field));
     }
 
@@ -935,9 +937,9 @@ class RepositoryModule
      */
     public function sum(string $field, array $conditions = []): mixed
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $this->setResult($query->sum($field));
     }
 
@@ -952,9 +954,9 @@ class RepositoryModule
      */
     public function exists(array $conditions = []): bool
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $query->exists();
     }
 
@@ -968,9 +970,9 @@ class RepositoryModule
      */
     public function doesntExists(array $conditions = []): bool
     {
-        //初始化请求
+        // 初始化请求
         $query = $this->setConditions($this->model(), $conditions);
-        //继续查询
+        // 继续查询
         return $query->doesntExist();
     }
 
@@ -985,9 +987,9 @@ class RepositoryModule
      */
     public function setIncrementId(int $auto_increment = 1, mixed $connection = null): bool
     {
-        //整理设置自增ID语句
+        // 整理设置自增ID语句
         $sql = "ALTER TABLE `$this->table_name` auto_increment = $auto_increment";
-        //开始执行
+        // 开始执行
         return $this->sqlStatement($sql, $connection);
     }
 
@@ -1002,9 +1004,9 @@ class RepositoryModule
      */
     public function setTableComment(string $comment = '', mixed $connection = null): bool
     {
-        //整理设置表注释
+        // 整理设置表注释
         $sql = "ALTER TABLE `$this->table_name` comment '$comment'";
-        //开始执行
+        // 开始执行
         return $this->sqlStatement($sql, $connection);
     }
 
@@ -1022,45 +1024,49 @@ class RepositoryModule
      */
     public function uniqueCode(string $field, string $type = 'uuid', bool $upper = false, string $prefix = ''): string
     {
-        //根据类型处理
+        // 根据类型处理
         switch ($type) {
             case 'md5':
-                //生成加密字符串
+                // 生成加密字符串
                 $code = md5(BasicLibrary::createSn().Str::random());
                 break;
+            case 'sn':
+                // 生成SN码
+                $code = BasicLibrary::createSn();
+                break;
             case 'uuid':
-                //生成UUID
+                // 生成UUID
                 $code = Uuid::uuid4()->toString();
                 break;
             default:
-                //拆分类型
+                // 拆分类型
                 $types = explode(':', $type);
-                //整理信息
+                // 整理信息
                 $rule = Arr::first($types);
                 $length = Arr::last($types);
-                //根据规则处理
+                // 根据规则处理
                 if (in_array($rule, ['int', 'integral', 'number', 'num', 'digit'])) {
-                    //生成加密数字
+                    // 生成加密数字
                     $code = BasicLibrary::getNumber((int)$length);
                 } elseif (in_array($rule, ['l', 'lower'])) {
-                    //生成小写字符串
+                    // 生成小写字符串
                     $code = strtolower(Str::random((int)$length));
                 } else {
-                    //生成随机字符串
+                    // 生成随机字符串
                     $code = Str::random((int)$length);
                 }
                 break;
         }
-        //判断是否大写
+        // 判断是否大写
         $upper && $code = strtoupper($code);
-        //判断是否追加前缀
+        // 判断是否追加前缀
         $prefix && $code = $prefix.$code;
-        //判断是否已存在
+        // 判断是否已存在
         if ($this->exists([$field => $code])) {
-            //重新生成
+            // 重新生成
             return $this->uniqueCode($field, $type, $upper, $prefix);
         }
-        //返回编码
+        // 返回编码
         return $code;
     }
 }

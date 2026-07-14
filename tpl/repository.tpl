@@ -26,9 +26,9 @@ class {__LOWER_CASE_NAME__}Repository extends RepositoryModule
     */
     public function __construct()
     {
-        //实例化模型
+        // 实例化模型
         $model = new {__CASE_NAME__}();
-        //引入父级构造函数
+        // 引入父级构造函数
         parent::__construct($model, {__CASE_NAME__}::DB_CONNECTION);
     }
 

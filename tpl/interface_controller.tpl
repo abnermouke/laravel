@@ -12,6 +12,8 @@ namespace App\Interfaces{__DICTIONARY__}\Controllers;
 use App\Interfaces{__DICTIONARY__}\Services\{__LOWER_CASE_NAME__}InterfaceService;
 use Illuminate\Http\Request;
 use Abnermouke\Laravel\Modules\ControllerModule;
+use Illuminate\Http\JsonResponse;
+use Exception;
 
 /**
  * {__DATA_NAME__}基础控制器
@@ -22,21 +24,20 @@ class {__LOWER_CASE_NAME__}Controller extends ControllerModule
 {
 
     /**
-     * {__DATA_NAME__}页面
+     * 获取{__DATA_NAME__}页面信息
      * @Author {__AUTHOR__} <{__AUTHOR_CONTACT_EMAIL}>
      * @Originate in {__ORIGINATE__}
      * @Time {__DATE__} {__TIME__}
      * @param Request $request
      * @param {__LOWER_CASE_NAME__}InterfaceService $service
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Exception
+     * @return JsonResponse
+     * @throws Exception
     */
-    public function index(Request $request, {__LOWER_CASE_NAME__}InterfaceService $service)
+    public function information(Request $request, {__LOWER_CASE_NAME__}InterfaceService $service): JsonResponse
     {
-
-        // TODO : 逻辑操作
-
-        //响应接口
+        // 获取{__DATA_NAME__}页面信息
+        $service->information($request);
+        // 响应接口
         return responseService($service);
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Abnermouke\Laravel\Commands;
+namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 
@@ -36,9 +36,9 @@ class TestCommand extends Command
     public function handle(): int
     {
 
-        //执行成功
+        // 执行成功
         $this->output->success('测试完毕');
-        //返回成功
+        // 返回成功
         return 0;
     }
 

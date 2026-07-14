@@ -29,7 +29,7 @@ class SensitiveFilterLibrary
      */
     private static function load(bool $filter_file_path = false)
     {
-        //实例化处理对象
+        // 实例化处理对象
         self::$handler = SensitiveHelper::init()->setTreeByFile($filter_file_path ? $filter_file_path : __DIR__.'/../../data/forbidden_words.dic');
     }
 
@@ -46,16 +46,16 @@ class SensitiveFilterLibrary
      */
     public static function islegal(string $content_raw, mixed $filter_file_path = false)
     {
-        //加载违禁词文件
+        // 加载违禁词文件
         self::load($filter_file_path);
-        //检测是否含有敏感词
+        // 检测是否含有敏感词
         return self::$handler->islegal($content_raw);
     }
 
     /**
      * 检测敏感词并将敏感词替换为指定文案
      * @Author Abnermouke <abnermouke@outlook.com | yunnitec@outlook.com>
-     * @Originate in YunniTec <https://www.yunnitec.com/>
+     * @Originate in YunniTec <https:// www.yunnitec.com/>
      * @Time 2023-04-18 21:46:33
      * @param $content_raw string 检测内容
      * @param string $replace_content 替换文案
@@ -80,9 +80,9 @@ class SensitiveFilterLibrary
      */
     public static function replace(string $content_raw, string $replace_content = '*', bool $repeat = true, mixed $filter_file_path = false): mixed
     {
-        //加载违禁词文件
+        // 加载违禁词文件
         self::load($filter_file_path);
-        //检测是否含有敏感词
+        // 检测是否含有敏感词
         return self::$handler->replace($content_raw, $replace_content, $repeat);
     }
 
@@ -101,9 +101,9 @@ class SensitiveFilterLibrary
      */
     public static function mark(string $content_raw, string $before = '<forbidden_word>', string $after = '</forbidden_word>', mixed $filter_file_path = false): mixed
     {
-        //加载违禁词文件
+        // 加载违禁词文件
         self::load($filter_file_path);
-        //检测是否含有敏感词
+        // 检测是否含有敏感词
         return self::$handler->mark($content_raw, $before, $after);
     }
 
@@ -121,9 +121,9 @@ class SensitiveFilterLibrary
      */
     public static function forbidden_word(string $content_raw, int $limit = 0, mixed $filter_file_path = false): array
     {
-        //加载违禁词文件
+        // 加载违禁词文件
         self::load($filter_file_path);
-        //检测是否含有敏感词
+        // 检测是否含有敏感词
         return self::$handler->getBadWord($content_raw, 1, (int)$limit);
     }
 

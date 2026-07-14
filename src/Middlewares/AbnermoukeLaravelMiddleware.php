@@ -20,10 +20,10 @@ class AbnermoukeLaravelMiddleware
      */
     public function handle($request, Closure $next): mixed
     {
-        //记录请求时间
+        // 记录请求时间
         $request->offsetSet('__LOGIC_REQUEST_LOG_TIME__', time());
 
-        //TODO ：其他中间件操作
+        // TODO ：其他中间件操作
 
 
         return $next($request);

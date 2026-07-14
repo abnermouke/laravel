@@ -29,13 +29,13 @@ return [
     // Laravel (默认：file  < 可选：file， redis， mongodb等，redis、mongodb需单独安装/配置>)
     'cache_driver' => '__DEFAULT__CACHE_DRIVER__',
 
-    //默认应用（项目）版本号
+    // 默认应用（项目）版本号
     'app_version' => '__APP_VERSION__',
 
     // Default builder packages
     'default_builder' => [
-        'migration' => true,           //default build migration
-        'data_cache' => true,           //default build data cache handler
+        'migration' => true,           // default build migration
+        'data_cache' => true,           // default build data cache handler
     ],
 
 

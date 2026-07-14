@@ -18,11 +18,11 @@ class ServiceModule
     private object $response;
 
     /**
-     *构造函数
+     * 构造函数
      */
     public function __construct()
     {
-        //生成默认响应
+        // 生成默认响应
         $this->response = ResponseProvider::make(CodeLibrary::CODE_LOGIC_ERROR, [], 'LOGIC ERROR');
     }
 
@@ -31,13 +31,14 @@ class ServiceModule
      * @Author Abnermouke <abnermouke@outlook.com | yunnitec@outlook.com>
      * @Company Chongqing Yunni Network Technology Co., Ltd.
      * @Time 2025-10-11 13:24:30
+     * @param array $mergeData
      * @param mixed $default
      * @return mixed
      */
-    public function getResult(mixed $default = []): mixed
+    public function getResult(array $mergeData = [], mixed $default = []): mixed
     {
-        //获取响应结果
-        return $this->getState() ? $this->response->data : $default;
+        // 获取响应结果
+        return $this->response->data ? ($mergeData ? array_merge($mergeData, $this->response->data) : $this->response->data) : $default;
     }
 
     /**
@@ -49,7 +50,7 @@ class ServiceModule
      */
     public function getResponse(): object
     {
-        //获取响应内容
+        // 获取响应内容
         return $this->response;
     }
 
@@ -62,7 +63,7 @@ class ServiceModule
      */
     public function getState(): bool
     {
-        //返回响应状态
+        // 返回响应状态
         return $this->response->state;
     }
 
@@ -75,7 +76,7 @@ class ServiceModule
      */
     public function getMessage(): string
     {
-        //返回响应提示
+        // 返回响应提示
         return $this->response->message;
     }
 
@@ -88,7 +89,7 @@ class ServiceModule
      */
     public function getCode(): int
     {
-        //返回响应编码
+        // 返回响应编码
         return $this->response->code;
     }
 
@@ -101,7 +102,7 @@ class ServiceModule
      */
     public function getExtras(): array
     {
-        //返回响应额外参数
+        // 返回响应额外参数
         return $this->response->extras;
     }
 
@@ -114,11 +115,11 @@ class ServiceModule
      * @param array $extras
      * @return bool
      */
-    protected function success(mixed $result, array $extras = []): bool
+    protected function success(mixed $result = [], array $extras = []): bool
     {
-        //生成响应
+        // 生成响应
         $this->response = ResponseProvider::make(CodeLibrary::CODE_SUCCESS, $result, '处理成功', $extras);
-        //返回结果
+        // 返回结果
         return true;
     }
 
@@ -135,9 +136,9 @@ class ServiceModule
      */
     protected function fail(int $code = CodeLibrary::CODE_ERROR, string $message = '', array $data = [], array $extras = []): bool
     {
-        //生成响应
+        // 生成响应
         $this->response = ResponseProvider::make($code, $data, $message, $extras);
-        //返回结果
+        // 返回结果
         return false;
     }
 

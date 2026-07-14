@@ -13,15 +13,15 @@ class AvatarLibrary
 {
 
 
-    //基础信息
+    // 基础信息
     private mixed $image;
-    //头像高度
+    // 头像高度
     private int $height = 200;
-    //背景颜色
+    // 背景颜色
     private string $background = '#FFFFFF';
-    //文字颜色
+    // 文字颜色
     private string $color = '#000000';
-    //字体文件
+    // 字体文件
     private string $ttf;
 
     /**
@@ -32,9 +32,9 @@ class AvatarLibrary
      */
     public function __construct(int $height = 200, string $background = '#F7F7F7', string $color = '#333333')
     {
-        //设置基本信息
+        // 设置基本信息
         $this->height = $height;
-        //设置默认配置
+        // 设置默认配置
         $this->background($background)->color($color);
     }
 
@@ -49,7 +49,7 @@ class AvatarLibrary
      */
     public static function make(int $height = 200, string $ttf = ''): AvatarLibrary
     {
-        //生成示例
+        // 生成示例
         return (new AvatarLibrary($height))->ttf($ttf);
     }
 
@@ -63,9 +63,9 @@ class AvatarLibrary
      */
     public function ttf(string $ttf): static
     {
-        //保存文字字体
+        // 保存文字字体
         $this->ttf = $ttf ?: Path::vendor('abnermouke/laravel/data/AlibabaPuHuiTi.ttf');
-        //返回当前实例
+        // 返回当前实例
         return $this;
     }
 
@@ -79,9 +79,9 @@ class AvatarLibrary
      */
     public function background(string $background = '#F8F8F8'): static
     {
-        //保存背景颜色
+        // 保存背景颜色
         $this->background = $background;
-        //返回当前实例
+        // 返回当前实例
         return $this;
     }
 
@@ -95,9 +95,9 @@ class AvatarLibrary
      */
     public function color(string $color = '#333333'): static
     {
-        //保存文字颜色
+        // 保存文字颜色
         $this->color = $color;
-        //返回当前实例
+        // 返回当前实例
         return $this;
     }
 
@@ -111,10 +111,10 @@ class AvatarLibrary
      */
     public function name(string $name): static
     {
-        //计算文字大小
+        // 计算文字大小
         $font_size = $this->height / mb_strlen($name) / (mb_strlen($name) <= 4 ? 1.5 : 1.1);
 
-        //添加文字
+        // 添加文字
         $this->image = ImageManager::imagick()->create($this->height, $this->height)->fill($this->background)->text($name, $this->height / 2, $this->height / 2, function ($font) use ($font_size) {
             $font->filename($this->ttf);
             $font->size($font_size);
@@ -123,7 +123,7 @@ class AvatarLibrary
             $font->valign('middle');
         });
 
-        //返回当前实例
+        // 返回当前实例
         return $this;
     }
 
@@ -140,16 +140,16 @@ class AvatarLibrary
      */
     public function save(string $storage_name, int $quality = 100, string $storage_disk = 'public', bool $force_merge = true): array
     {
-        //检测地址信息
+        // 检测地址信息
         $file = StorageFileLibrary::check($storage_name, $storage_disk, $force_merge);
 
-        //保存文件
+        // 保存文件
         $this->image->save($file['storage_path'], quality: $quality);
 
-        //释放内存
+        // 释放内存
         $this->image = null;
 
-        //返回信息
+        // 返回信息
         return array_merge($file, ['url' => Storage::disk($storage_disk)->url($storage_name)]);
     }
 

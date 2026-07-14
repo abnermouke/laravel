@@ -21,15 +21,15 @@ class AbnermoukeLaravelEvents
      */
     public static function autoload(): bool
     {
-        //判断文件是否存在
+        // 判断文件是否存在
         if (File::missing(($target_path = Path::public('static/avatars')))) {
-            //检查路径
+            // 检查路径
             File::makeDirectory($target_path, 0755, true);
-            //查询全部文件
+            // 查询全部文件
             foreach (($files = File::files(Path::vendor('abnermouke/laravel/data/avatars'))) as $k => $file) {
-                //复制文件
+                // 复制文件
                 File::copy($file['path'], $target_path.'/'.$file['basename']);
-                //释放内存
+                // 释放内存
                 unset($files[$k], $file);
             }
         }

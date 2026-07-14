@@ -24,16 +24,16 @@ class QrLibrary
      */
     public static function create(string $content, string $path, int $size = 200, bool $force_merge = false): mixed
     {
-        //检查目录情况
+        // 检查目录情况
         File::checkDictionary($path);
-        //判断文件是否存在
+        // 判断文件是否存在
         if (!File::exists($path) || $force_merge) {
-            //生成实例
+            // 生成实例
             $handler = new Generator();
-            //创建二维码
+            // 创建二维码
             $handler->format('png')->size((int)$size)->encoding('UTF-8')->generate($content, $path);
         }
-        //返回地址信息
+        // 返回地址信息
         return $path;
     }
 }

@@ -33,7 +33,7 @@ class AliSmsProvider
      */
     public static function make(string $access_key_id, string $access_key_secret, string $sign_name): static
     {
-        //实例化服务提供者
+        // 实例化服务提供者
         return new AliSmsProvider(compact('access_key_id', 'access_key_secret', 'sign_name'));
     }
 
@@ -47,7 +47,7 @@ class AliSmsProvider
      */
     public static function makeByConfigs(array $configs): static
     {
-        //实例化服务提供者
+        // 实例化服务提供者
         return new AliSmsProvider($configs);
     }
 
@@ -57,7 +57,7 @@ class AliSmsProvider
      */
     public function __construct(array $configs)
     {
-        //设置配置信息
+        // 设置配置信息
         $this->configs = [
             'timeout' => 5.0,
             'default' => [
@@ -84,29 +84,29 @@ class AliSmsProvider
      */
     public function send($mobile, $data, $template, $content)
     {
-        //整理参数
+        // 整理参数
         $params = [
             'content' => $content,
             'template' => $template,
             'data' => $data
         ];
-        //生成处理实例
+        // 实例化处理实例
         $handler = new EasySms($this->configs);
-        //尝试发送短信
+        // 尝试发送短信
         try {
-            //发送短信
+            // 发送短信
             if (!$handler->send($mobile, $params)) {
-                //返回失败
+                // 返回失败
                 return false;
             }
         } catch (NoGatewayAvailableException $exception) {
-            //返回失败
+            // 返回失败
             return false;
         } catch (Exception $exception) {
-            //返回失败
+            // 返回失败
             return false;
         }
-        //返回成功
+        // 返回成功
         return true;
     }
 

@@ -19,19 +19,19 @@ class AbnermoukeLaravelServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //引入配置
+        // 引入配置
         $this->app->singleton('command.builder.package', function ($app) {
-            //返回实例
+            // 返回实例
             return new PackageCommand($app['config']['builder']);
         });
-        //引入配置
+        // 引入配置
         $this->app->singleton('command.builder.laravel', function ($app) {
-            //返回实例
+            // 返回实例
             return new BuilderCommand($app['config']);
         });
-        //引入配置
+        // 引入配置
         $this->app->singleton('command.builder.interface', function ($app) {
-            //返回实例
+            // 返回实例
             return new InterfaceCommand($app['config']['builder']);
         });
     }
@@ -52,8 +52,8 @@ class AbnermoukeLaravelServiceProvider extends ServiceProvider
             __DIR__.'/Commands/UpdateCommand.php' => app_path('Console/Commands/Application/UpdateCommand.php'),
             __DIR__.'/../functions/auth.php' => app_path('Helpers/auth.php'),
             __DIR__.'/../functions/response.php' => app_path('Helpers/response.php'),
-            __DIR__.'/../functions/auth.projects' => app_path('Helpers/projects.php'),
-            __DIR__.'/Middlewares/AbnermoukeLaravelMiddleware.php' => app_path('Http/Middleware/Abnermouke/AbnermoukeLaravelMiddleware.php'),
+            __DIR__.'/../functions/projects.php' => app_path('Helpers/projects.php'),
+            __DIR__.'/Middlewares/BasicLaravelMiddleware.php' => app_path('Http/Middleware/Abnermouke/BasicLaravelMiddleware.php'),
         ]);
         // 注册配置
         $this->commands('command.builder.package');

@@ -24,7 +24,7 @@ class CreateFillingsTable extends Migration
     public function up()
     {
 
-        //执行默认 Abnermouke 相关构建模块迁移
+        // 执行默认 Abnermouke 相关构建模块迁移
         $this->migrate('abnermouke', 'Abnermouke');
 
         // TODO : 执行其他指定模块迁移
@@ -40,48 +40,48 @@ class CreateFillingsTable extends Migration
      * @param $module_alias string 模块标示（创建模块目录名称）
      * @return bool
      */
-    public function migrate($lower_alias, $module_alias)
+    public function migrate(string $lower_alias, string $module_alias): bool
     {
-        //获取目录信息
+        // 获取目录信息
         $migration_dictionary = database_path('migrations/' . $lower_alias);
-        //判断文件信息
+        // 判断文件信息
         if (File::isDirectory($migration_dictionary) && !empty(($migrations = File::files($migration_dictionary)))) {
-            //循环迁移文案信息
+            // 循环迁移文案信息
             foreach ($migrations as $k => $migration) {
-                //获取表名称
+                // 获取表名称
                 if (preg_match('~create\_' . $lower_alias . '\_(.*)\_table\.php~Uuis',
                         $migration_file_name = $migration->getRelativePathname(), $matched) >= 1) {
-                    //获取表名
+                    // 获取表名
                     $table_name = trim($matched[1]);
-                    //获取Model
+                    // 获取Model
                     $model_class_name = 'App\\Models\\' . $module_alias . '\\' . (strstr($table_name, '___') ? implode('\\', array_map(function ($value) {
                         return Str::studly($value);
                     }, explode('___', $table_name))) : Str::studly($table_name));
-                    //判断model是否存在
+                    // 判断model是否存在
                     if (class_exists($model_class_name)) {
-                        //引入model
+                        // 引入model
                         $table_name_with_prefix = $model_class_name::TABLE_NAME;
-                        //查询表是否存在
+                        // 查询表是否存在
                         if (!Schema::connection($model_class_name::DB_CONNECTION)->hasTable($table_name_with_prefix)) {
-                            //获取类名
+                            // 获取类名
                             $class_name = 'Create' . $module_alias . Str::studly($table_name) . 'Table';
-                            //引入文件
+                            // 引入文件
                             require_once database_path('migrations/' . $lower_alias . '/' . $migration_file_name);
-                            //判断是否存在类信息
+                            // 判断是否存在类信息
                             if (class_exists($class_name)) {
-                                //引入class
+                                // 引入class
                                 $class = new $class_name;
-                                //迁移信息
+                                // 迁移信息
                                 $class->up();
                             }
                         }
                     }
                 }
-                //释放内存
+                // 释放内存
                 unset($migrations[$k]);
             }
         }
-        //返回成功
+        // 返回成功
         return true;
     }
 
@@ -98,12 +98,12 @@ class CreateFillingsTable extends Migration
      */
     public function createTable($table_name, \Closure $schema, $connection = null)
     {
-        //判断是否存在该表
+        // 判断是否存在该表
         if (!Schema::connection($connection)->hasTable($table_name)) {
-            //执行运行
+            // 执行运行
             $schema();
         }
-        //返回成功
+        // 返回成功
         return true;
     }
 
@@ -122,27 +122,27 @@ class CreateFillingsTable extends Migration
      */
     public function updateTableColumn($table_name, $column_name, \Closure $schema, $mode = 'insert', $connection = null)
     {
-        //判断是否存在该表字段
+        // 判断是否存在该表字段
         if (Schema::connection($connection)->hasTable($table_name)) {
-            //根据类型判断
+            // 根据类型判断
             switch ($mode) {
                 case 'insert':
-                    //判断字段是否存在
+                    // 判断字段是否存在
                     if (!Schema::connection($connection)->hasColumn($table_name, $column_name)) {
-                        //执行运行
+                        // 执行运行
                         $schema();
                     }
                     break;
                 default:
-                    //判断字段是否存在
+                    // 判断字段是否存在
                     if (Schema::connection($connection)->hasColumn($table_name, $column_name)) {
-                        //执行运行
+                        // 执行运行
                         $schema();
                     }
                     break;
             }
         }
-        //返回成功
+        // 返回成功
         return true;
     }
 
@@ -158,9 +158,9 @@ class CreateFillingsTable extends Migration
      */
     public function removeTable($table_name, $connection = null)
     {
-        //删除表信息
+        // 删除表信息
         Schema::connection($connection)->dropIfExists($table_name);
-        //返回成功
+        // 返回成功
         return true;
     }
 
