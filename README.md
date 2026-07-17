@@ -21,7 +21,7 @@ $ composer require "abnermouke/laravel"
 
 ### Usage 使用方法
 
-**[GITHUB主页](https://github.com/abnermouke)** | **[Packagist](https://packagist.org/packages/abnermouke/laravel)**
+**[Documents文档](https://abnermouke.gitbook.io/abnermouke-laravel/)** |  **[GITHUB主页](https://github.com/abnermouke)** | **[Packagist](https://packagist.org/packages/abnermouke/laravel)**
 
 
 ## License

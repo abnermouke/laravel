@@ -113,12 +113,13 @@ class ServiceModule
      * @Time 2025-10-11 13:25:21
      * @param mixed $result
      * @param array $extras
+     * @param string $message
      * @return bool
      */
-    protected function success(mixed $result = [], array $extras = []): bool
+    protected function success(mixed $result = [], array $extras = [], string $message = '处理成功'): bool
     {
         // 生成响应
-        $this->response = ResponseProvider::make(CodeLibrary::CODE_SUCCESS, $result, '处理成功', $extras);
+        $this->response = ResponseProvider::make(CodeLibrary::CODE_SUCCESS, $result, $message, $extras);
         // 返回结果
         return true;
     }

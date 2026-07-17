@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Middlewares\Abnermouke;
+namespace App\Http\Middleware\Abnermouke;
 
 use Closure;
 use Illuminate\Http\Request;
