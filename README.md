@@ -1,25 +1,3 @@
----
-description: 仓库地址：https://github.com/abnermouke/laravel
-layout:
-  width: wide
-  title:
-    visible: true
-  description:
-    visible: true
-  tableOfContents:
-    visible: true
-  outline:
-    visible: true
-  pagination:
-    visible: true
-  metadata:
-    visible: true
-  tags:
-    visible: true
-  actions:
-    visible: true
----
-
 # Abnermouke Laravel 开发工具集
 
 ## 前言
