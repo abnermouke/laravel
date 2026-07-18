@@ -116,6 +116,24 @@ php artisan builder:laravel
 
 ***
 
+#### 4.1 新增自动加载全局助手文件
+
+在根目录 `composer.json` 补充 `autoload.files` 配置，项目启动时自动加载业务全局助手函数：
+
+```
+"autoload": {
+    "files": [
+        "app/Helpers/auth.php",
+        "app/Helpers/response.php",
+        "app/Helpers/projects.php"
+    ]
+}
+```
+
+> 说明：执行初始化脚手架命令 `builder:laravel` 后会自动生成上述三个助手文件，此处配置用于全局直接调用内部封装的业务函数。
+
+
+
 ### 五、推荐内置脚手架生成命令
 
 本包 `AbnermoukeLaravelServiceProvider` 内置两套高频开发脚手架，大幅减少重复编码工作：
