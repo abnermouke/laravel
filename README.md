@@ -32,7 +32,7 @@ layout:
 
 本包整合 Laravel 开发中高频使用的能力，内置依赖封装：
 
-* `abnermouke/helpers`：通用PHP工具助手库
+* `abnermouke/helpers`：Abnermouke自研通用PHP工具助手库
 * `intervention/image`：图片处理
 * `maatwebsite/excel`：Excel导入导出
 * `overtrue/easy-sms`：短信发送
@@ -52,7 +52,7 @@ layout:
 | 依赖       | 版本要求   |
 | -------- | ------ |
 | PHP      | >= 8.0 |
-| Laravel  | >= 8.0 |
+| Laravel  | >= 6.0 |
 | Composer | 2.x+   |
 
 ### 三、快速安装
