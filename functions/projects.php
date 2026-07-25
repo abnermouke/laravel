@@ -125,4 +125,19 @@ if (!function_exists('random_avatar')) {
 }
 
 
+if (!function_exists('millisecond')) {
+    /**
+     * 获取毫秒级时间戳
+     * @Author Abnermouke <abnermouke@outlook.com | yunnitec@outlook.com>
+     * @Company Chongqing Yunni Network Technology Co., Ltd.
+     * @Time 2026-07-22 20:38:44
+     * @return int
+     */
+    function millisecond(): int
+    {
+        // 生成毫秒级时间戳
+        return (int)(microtime(true) * 1000);
+    }
+}
+
 // 其他项目自定义辅助函数

@@ -105,33 +105,12 @@ if (!function_exists('responseReturn')) {
     {
         // 默认处理状态
         $state = $code === CodeLibrary::CODE_SUCCESS;
+        // 添加国际化设置
+        $locale = config('app.locale');
+        // 设置执行数据
+        $consuming = (millisecond() - (int)request()->attributes->get('__LOGIC_REQUEST_LOG_TIME__', millisecond())).'ms';
         // 整理基础返回数据
-        $result = compact('state', 'code', 'msg', 'data');
-        // 判断额外的数据返回
-        if ($extras) {
-            // 整理返回数据
-            $result = array_merge($result, compact('extras'));
-        }
-        // 添加基础数据
-        $result['locale'] = config('app.locale');
-        // 获取逻辑请求记录时间
-        $logic_request_log_time = (int)request()->__LOGIC_REQUEST_LOG_TIME__;
-        // 判断信息
-        if ($logic_request_log_time > 0) {
-            // 设置基础数据
-            $result['consuming'] = (((int)(microtime(true)*1000) - $logic_request_log_time * 1000)).'ms';
-        }
-
-        // TODO : 整理需要返回ACCESS——TOKEN中间件
-//        $needle_middlewares = ['api.app', 'api.workstation'];
-//        // 获取当前中间件
-//        $current_middlewares = \Abnermouke\Helpers\Libraries\BasicLibrary::objectToArray(request()->route()->getAction('middleware'));
-//        // 判断是否为接口请求
-//        if ($current_middlewares && array_intersect($needle_middlewares, $current_middlewares)) {
-//            // 返回accessToken
-//            $result['x_access_token'] = (string)request()->get('__CURRENT_ACCOUNT_ACCESS_TOKEN__', '');
-//        }
-
+        $result = compact('state', 'code', 'msg', 'data', 'extras', 'locale', 'consuming');
         // 返回响应结果
         return match ($format) {
             'jsonp' => response()->jsonp($callback, $result),
