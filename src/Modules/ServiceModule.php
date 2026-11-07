@@ -27,6 +27,19 @@ class ServiceModule
     }
 
     /**
+     * 创建当前实例（静态创建）
+     * @Author Abnermouke <abnermouke@outlook.com | yunnitec@outlook.com>
+     * @Company Chongqing Yunni Network Technology Co., Ltd.
+     * @Time 2026-09-14 00:31:28
+     * @return static
+     */
+    public static function create(): static
+    {
+        // 创建当前实例
+        return app(static::class);
+    }
+
+    /**
      * 获取响应结果
      * @Author Abnermouke <abnermouke@outlook.com | yunnitec@outlook.com>
      * @Company Chongqing Yunni Network Technology Co., Ltd.

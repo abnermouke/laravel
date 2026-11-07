@@ -9,6 +9,7 @@
 
 namespace App\Interfaces{__DICTIONARY__}\Hooks;
 
+use Illuminate\Http\Request;
 use Exception;
 
 /**
@@ -24,12 +25,13 @@ class {__LOWER_CASE_NAME__}Hook
      * @Author {__AUTHOR__} <{__AUTHOR_CONTACT_EMAIL}>
      * @Originate in {__ORIGINATE__}
      * @Time {__DATE__} {__TIME__}
+     * @param Request $request
      * @param mixed $unique_key
      * @param array $extras
      * @return bool
      * @throws Exception
     */
-    public static function create(mixed $unique_key, array $extras = []): bool
+    public static function create(Request $request, mixed $unique_key, array $extras = []): bool
     {
 
         // TODO : 创建事件钩子
@@ -43,12 +45,13 @@ class {__LOWER_CASE_NAME__}Hook
      * @Author {__AUTHOR__} <{__AUTHOR_CONTACT_EMAIL}>
      * @Originate in {__ORIGINATE__}
      * @Time {__DATE__} {__TIME__}
+     * @param Request $request
      * @param mixed $unique_key
      * @param array $extras
      * @return bool
      * @throws Exception
     */
-    public static function update(mixed $unique_key, array $extras = []): bool
+    public static function update(Request $request, mixed $unique_key, array $extras = []): bool
     {
 
         // TODO : 更新事件钩子
@@ -62,12 +65,13 @@ class {__LOWER_CASE_NAME__}Hook
      * @Author {__AUTHOR__} <{__AUTHOR_CONTACT_EMAIL}>
      * @Originate in {__ORIGINATE__}
      * @Time {__DATE__} {__TIME__}
+     * @param Request $request
      * @param mixed $unique_key
      * @param array $extras
      * @return bool
      * @throws Exception
     */
-    public static function delete(mixed $unique_key, array $extras = []): bool
+    public static function delete(Request $request, mixed $unique_key, array $extras = []): bool
     {
 
         // TODO : 删除事件钩子

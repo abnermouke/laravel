@@ -4,11 +4,7 @@ namespace App\Http\Middleware\Abnermouke;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
-/**
- * 基础Laravel中间件
- */
 class BasicLaravelMiddleware
 {
 
@@ -19,14 +15,15 @@ class BasicLaravelMiddleware
      * @Time 2025-12-18 15:04:02
      * @param Request $request
      * @param Closure $next
-     * @return Response
+     * @return mixed
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next): mixed
     {
         // 记录请求时间
-        $request->attributes->set('__LOGIC_REQUEST_LOG_TIME__', millisecond());
+        $request->offsetSet('__LOGIC_REQUEST_LOG_TIME__', time());
 
         // TODO ：其他中间件操作
+
 
         return $next($request);
     }
